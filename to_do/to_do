@@ -1,0 +1,41 @@
+tasks = []
+print("Welcome to your To Do List!")
+
+while True:
+    user_input = input(">")
+    if user_input == "help":
+        print("To show the list enter [show] \nTo add an item enter [add] \nTo delete an item enter [delete] \nTo edit an item enter [edit] \nTo clear the all items enter [clear] \nTo exit this app enter [exit]")
+    elif user_input == "show":
+        if tasks == []:
+            print("Your list is empty")
+        else:
+            for task in tasks:
+                print(f"- {task}")
+    elif user_input == "add":
+        task_to_add = input("Add: ")
+        tasks.append(task_to_add)
+        print(f"{task_to_add} has been added")
+    elif user_input == "delete":
+        task_to_delete = input("Delete: ")
+        if task_to_delete in tasks:
+            tasks.remove(task_to_delete)
+            print(f"{task_to_delete} has been deleted")
+        else:
+            print(f"Could not find {task_to_delete}, try again")
+    elif user_input == "edit":
+        old_task = input("What do you want to edit? ")
+        if old_task in tasks:
+            task_index = tasks.index(old_task)
+            new_task = input("Change to: ")
+            tasks[task_index] = new_task
+            print(f"Changed to {new_task}")
+        else:
+            print(f"Could not find {old_task}, try again")
+    elif user_input == "clear":
+        tasks.clear()
+        print("The list has been cleared")
+    elif user_input == "exit":
+        print("Bye!")
+        break
+    else:
+        print("That is an invalid command. Enter [help] for help.")
